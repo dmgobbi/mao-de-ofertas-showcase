@@ -1,0 +1,24 @@
+# Mão de Ofertas: tudo aberto para buscadores e para assistentes de IA (ChatGPT, Claude, Perplexity, Gemini, Apple).
+# Só a "ida à loja" (302 + registro do clique) não é página e não deve ser seguida por robôs.
+User-agent: *
+Allow: /
+Disallow: /api/go/
+
+# Robôs de IA (cada grupo repete a regra, porque um grupo nomeado ignora o "*").
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+Disallow: /api/go/
+
+Sitemap: https://maodeofertas.com.br/sitemap.xml

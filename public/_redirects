@@ -1,0 +1,10 @@
+# SPA: listas compartilhadas curtas (/p/:code) e as antigas do KV (/pack/:id).
+# /api/* continua nas Functions (_routes.json). Arquivos estáticos em /public ganham prioridade.
+# Há um public/404.html: URLs desconhecidas devolvem 404 de verdade (#197) e o Pages deixa de cair em /index.html.
+# Por isso o destino é /spa (cópia do index.html gerada no build, vite.config.ts); "/spa.html" e "/index.html" levariam um 308.
+/p/*      /spa  200
+/pack/*   /spa  200
+
+# Páginas de texto: o build gera dist/sobre.html, privacidade.html, termos.html e dados.html.
+# O Cloudflare Pages (Pretty URLs) já serve esses arquivos em /sobre, /privacidade, /termos e /dados com HTTP 200.
+# NÃO reescrever para /index.html: isso conflita com o Pretty URL e devolve 308 para /.

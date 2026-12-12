@@ -1,0 +1,39 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://media.pelando.com.br https://*.pelando.com.br https://d3h0muvr7057ky.cloudfront.net https://gatry.com https://*.gatry.com https://*.vtexassets.com https://*.vteximg.com.br https://vteximg.com.br https://cdn.shopify.com https://*.lebiscuit.com.br https://*.susercontent.com https://cf.shopee.com.br https://graph.keepa.com https://images.kabum.com.br https://m.media-amazon.com https://*.media-amazon.com https://*.clarity.ms https://c.bing.com; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://*.clarity.ms https://c.bing.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pages adds Access-Control-Allow-Origin: * by default; do not send it on HTML.
+/
+  Access-Control-Allow-Origin:
+
+# “Sobre os dados” (#101): só o link do rodapé leva até lá; fora dos buscadores.
+/dados
+  X-Robots-Tag: noindex
+
+/painel
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+/painel.html
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+# Listas compartilhadas e a moldura do app (/spa): não são páginas para indexar.
+/p/*
+  X-Robots-Tag: noindex
+
+/pack/*
+  X-Robots-Tag: noindex
+
+/spa
+  X-Robots-Tag: noindex
+
+/spa.html
+  X-Robots-Tag: noindex

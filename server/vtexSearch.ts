@@ -1,0 +1,17 @@
+export {
+  VTEX_TIMEOUT_MS,
+  VTEX_CACHE_MS,
+  VTEX_HEADERS,
+  type VtexStore,
+  VTEX_STORES,
+  isVtexSearchUrl,
+  parseVtexProducts,
+  productUrl,
+  productToDeal,
+  dropPriceOutliers,
+  dealsFromVtexPayload,
+  vtexEndpoint,
+  fetchVtexJson,
+  __resetVtexCache,
+  searchVtexStores,
+} from './search'

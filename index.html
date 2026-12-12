@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mão de Ofertas — Ofertas reais da Black Friday, uma carta por vez</title>
+    <meta name="description" content="Ofertas reais da Black Friday, uma carta por vez. Segure, passe e monte sua lista — sem desconto mentiroso." />
+    <link rel="canonical" href="https://maodeofertas.com.br/" />
+    <meta property="og:site_name" content="Mão de Ofertas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://maodeofertas.com.br/" />
+    <meta property="og:title" content="Mão de Ofertas · Black Friday 2026" />
+    <meta property="og:description" content="Ofertas reais da Black Friday, uma carta por vez. Segure, passe e monte sua lista — sem desconto mentiroso." />
+    <meta property="og:image" content="https://maodeofertas.com.br/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cartas de baralho com uma oferta de Black Friday: Mão de Ofertas." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mão de Ofertas · Black Friday 2026" />
+    <meta name="twitter:description" content="Ofertas reais da Black Friday, uma carta por vez. Segure, passe e monte sua lista — sem desconto mentiroso." />
+    <meta name="twitter:image" content="https://maodeofertas.com.br/og-image.png" />
+    <meta name="theme-color" content="#fafafa" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://media.pelando.com.br" crossorigin />
+    <script>
+      // Só na Home sem busca: a primeira mão de ofertas começa a vir já com o HTML, em paralelo ao JavaScript
+      // (src/lib/api.ts pega esta promessa uma única vez; se falhar, o app pede de novo como sempre).
+      if (location.pathname === '/' && !location.search && !location.hash) {
+        try {
+          window.__mdoFirstDeals = fetch('/api/deals?').then(function (r) {
+            if (!r.ok) throw new Error(String(r.status))
+            return r.json()
+          })
+          window.__mdoFirstDeals.catch(function () {})
+        } catch (e) {}
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://maodeofertas.com.br/#website",
+            "url": "https://maodeofertas.com.br/",
+            "name": "Mão de Ofertas",
+            "description": "Ofertas reais da Black Friday, uma carta por vez.",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://maodeofertas.com.br/#org" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://maodeofertas.com.br/#org",
+            "name": "Mão de Ofertas",
+            "url": "https://maodeofertas.com.br/",
+            "logo": "https://maodeofertas.com.br/favicon.svg",
+            "founder": { "@type": "Person", "name": "Daniel Gobbi" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://maodeofertas.com.br/#app",
+            "name": "Mão de Ofertas",
+            "url": "https://maodeofertas.com.br/",
+            "description": "Ofertas reais da Black Friday, uma carta por vez. Segure, passe e monte sua lista, com ofertas já conferidas pela comunidade.",
+            "applicationCategory": "ShoppingApplication",
+            "operatingSystem": "Qualquer (web)",
+            "inLanguage": "pt-BR",
+            "browserRequirements": "Requer JavaScript",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+            "author": { "@type": "Person", "name": "Daniel Gobbi" },
+            "publisher": { "@id": "https://maodeofertas.com.br/#org" }
+          }
+        ]
+      }
+    </script>
+    <script>
+      try {
+        var t = localStorage.getItem('mdo:theme');
+        var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#0a0a0a' : '#fafafa');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Conteúdo para quem não roda JS (buscadores, resumos de IA). O React o substitui ao montar; fora do fluxo visual, sem salto de layout. -->
+      <div data-prerender style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
+        <h1>Segura ou passa: ofertas reais da Black Friday</h1>
+        <p>Ofertas compartilhadas pela comunidade. Sem enrolação.</p>
+        <p>Mão de Ofertas mostra uma oferta por vez, como uma carta: segure as que valem a pena, passe as outras e monte sua lista. As ofertas vêm do Pelando e do Gatry. Confira sempre o preço final na loja.</p>
+        <h2>O que é a Mão de Ofertas</h2>
+        <p>Um site gratuito, em português do Brasil, para quem quer achar boas ofertas da Black Friday sem rolar listas intermináveis. Funciona no navegador, sem cadastro, e pode ser instalado no celular.</p>
+        <h2>Como funciona</h2>
+        <ul>
+          <li>Cada carta é uma oferta ativa, com foto, preço, loja e link para a página do produto.</li>
+          <li>Arraste para a direita para segurar a oferta e para a esquerda para passar.</li>
+          <li>Busque por produto, loja ou preço máximo, por exemplo “café até R$ 150”.</li>
+          <li>Sua mão agrupa as ofertas por loja e pode ser compartilhada pelo WhatsApp.</li>
+        </ul>
+        <p><a href="/sobre">Sobre e perguntas frequentes</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a></p>
+      </div>
+    </div>
+    <noscript>
+      <div style="max-width:32rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;text-align:center">
+        <p><strong>Mão de Ofertas</strong></p>
+        <p>Segura ou passa: ofertas reais da Black Friday</p>
+        <p>Ofertas compartilhadas pela comunidade. Sem enrolação.</p>
+        <p>Uma oferta por vez, como uma carta. Ative o JavaScript e recarregue a página para ver as cartas.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

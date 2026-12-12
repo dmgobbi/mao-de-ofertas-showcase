@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --shadow-card: var(--shadow-card);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --card: #ffffff;
+  --ink: #0a0a0a;
+  --muted: #737373;
+  --line: #e6e6e6;
+  --soft: #f1f1f1;
+  /* vermelho: SOMENTE selo de desconto e “Economize R$ X” */
+  --accent: #e11d2e;
+  /* vermelho para TEXTO sobre a superfície do cartão (AA em claro e escuro); o fundo do selo segue --accent. */
+  --accent-ink: #c8102e;
+  /* UMA regra de sombra para superfícies flutuantes (carta, gaveta, barra). */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 32px -8px rgb(0 0 0 / 0.16);
+  /* Movimento: uma curva compartilhada e uma de saída (mais “seca”), como numa mesa de cartas. */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
+  --dock-h: 3.5rem;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --card: #151515;
+  --ink: #fafafa;
+  --muted: #9a9a9a;
+  --line: #262626;
+  --soft: #1c1c1c;
+  --accent-ink: #ff6b78;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  transition: background-color 0.25s, color 0.25s;
+}
+button { cursor: pointer; }
+@layer base {
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+}
+::selection { background: var(--ink); color: var(--bg); }
+
+/* Loader: ♠ ♥ ♦ ♣ virando carta */
+@keyframes flip {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(90deg); }
+  100% { transform: rotateY(0deg); }
+}
+.flip-card { animation: flip 0.9s ease-in-out infinite; transform-style: preserve-3d; }
+
+@keyframes shuffle-back {
+  0%, 100% { transform: translate3d(-16px, -10px, 0) rotate(-9deg); }
+  35% { transform: translate3d(18px, -4px, 0) rotate(11deg); }
+  70% { transform: translate3d(-5px, 8px, 0) rotate(-3deg); }
+}
+@keyframes shuffle-mid {
+  0%, 100% { transform: translate3d(15px, -7px, 0) rotate(8deg); }
+  35% { transform: translate3d(-16px, 5px, 0) rotate(-10deg); }
+  70% { transform: translate3d(7px, -9px, 0) rotate(4deg); }
+}
+@keyframes shuffle-front {
+  0%, 100% { transform: translate3d(0, 4px, 0) rotate(0); }
+  35% { transform: translate3d(2px, -10px, 0) rotate(2deg); }
+  70% { transform: translate3d(-2px, 2px, 0) rotate(-2deg); }
+}
+.shuffle-card { animation-duration: 1.15s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-iteration-count: infinite; }
+.shuffle-card-back { animation-name: shuffle-back; }
+.shuffle-card-mid { animation-name: shuffle-mid; }
+.shuffle-card-front { animation-name: shuffle-front; }
+
+@keyframes slide-up { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+/* Carta entrando na mesa: SÓ transform, nunca opacity — as 3 cartas da pilha montam juntas e qualquer fade deixaria a da frente translúcida (as de trás vazariam por ela).
+   Só o ponto de partida; o destino é a posição real (arrasto e pilha seguem inline). */
+@keyframes cardDealIn { from { transform: translate3d(0, 24px, 0) scale(0.94) rotate(-2deg); } }
+@keyframes toast-life { 0% { opacity: 0; transform: translateY(8px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(4px); } }
+.anim-bump { animation: bump 0.36s var(--ease); }
+.anim-deal-in { animation: cardDealIn 0.36s var(--ease) backwards; }
+.anim-toast { animation: toast-life 2.4s ease both; }
+@media (prefers-reduced-motion: reduce) { .anim-bump, .anim-deal-in, .anim-toast { animation: none; } }
+.anim-slide-up { animation: slide-up 0.38s var(--ease) both; }
+.anim-slide-in { animation: slide-in 0.34s var(--ease) both; }
+.anim-fade { animation: fade-in 0.25s ease both; }
+.anim-rise { animation: rise 0.5s var(--ease) both; }
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+[data-dragging] { cursor: grab; }
+
+/* Sinal do swipe: selo circular com ÍCONE (não palavra) + borda da carta. Espelha o dock: segurar = círculo cheio,
+   passar = círculo vazado. Monocromático — o vermelho continua exclusivo do desconto. Opacidade/escala vêm do arrasto.
+   O selo fica SOBRE A FOTO, que é sempre branca: as cores são fixas (preto/branco) nos dois temas para nunca sumir. */
+.stamp {
+  position: absolute;
+  /* Abaixo dos selos de desconto/calor (topo) e longe do ↗ da loja (pé da foto), mesmo em telas baixas (360×608). */
+  top: max(3.5rem, 18%);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  box-shadow: 0 6px 20px -6px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: box-shadow 120ms var(--ease);
+}
+.stamp-hold { background: #0a0a0a; color: #fff; }
+.stamp-fold { background: #fff; color: #0a0a0a; border: 2px solid #0a0a0a; }
+.stamp[data-armed="true"] { box-shadow: 0 0 0 4px rgb(10 10 10 / 0.16), 0 6px 20px -6px rgb(0 0 0 / 0.35); }
+/* Borda da carta acende do lado do selo: confirma a direção sem cobrir a foto. */
+.swipe-edge {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 1rem;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+.swipe-edge-hold { box-shadow: inset 0 0 0 2px var(--ink); background: linear-gradient(to right, color-mix(in srgb, var(--ink) 9%, transparent), transparent 45%); }
+.swipe-edge-fold { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); background: linear-gradient(to left, color-mix(in srgb, var(--ink) 9%, transparent), transparent 45%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .flip-card, .shuffle-card { animation: none; }
+}
+
+/* Home: ponto “ao vivo” discreto; esmaecer só a borda da fileira de abas que ainda tem conteúdo. */
+@keyframes live { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.live-dot { animation: live 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+.rail-fade-right { mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.rail-fade-left { mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.rail-fade-both { mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+
+/* Selo de desconto: leve brilho no topo, sombra curta. O vermelho continua exclusivo da economia. */
+.discount-seal {
+  background-color: var(--accent);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.3), transparent 46%, rgb(0 0 0 / 0.18));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 2px rgb(0 0 0 / 0.22);
+}

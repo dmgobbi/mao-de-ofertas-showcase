@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Painel · Mão de Ofertas</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <script>
+      try {
+        var t = localStorage.getItem('mdo:theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#0a0a0a');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/painel/main.tsx"></script>
+  </body>
+</html>

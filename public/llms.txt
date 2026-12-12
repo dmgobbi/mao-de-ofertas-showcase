@@ -1,0 +1,43 @@
+# Mão de Ofertas
+
+> Mão de Ofertas é um app gratuito de ofertas da Black Friday em português do Brasil. Você vê uma oferta por vez, como uma carta: segura as que valem a pena, passa as outras e monta sua mão de ofertas. As ofertas já foram conferidas pela comunidade.
+
+## O que é
+
+Um site (e app instalável no celular) que mostra ofertas reais de lojas brasileiras, uma carta por vez. Cada carta traz foto, preço, loja, desconto quando a fonte informa e um link para a oferta na loja. Não há login nem cadastro.
+
+## Como funciona
+
+- Passe o dedo (ou use as setas do teclado): para a direita você segura a oferta, para a esquerda você passa.
+- As ofertas seguradas vão para a sua mão, agrupadas por loja. Dá para marcar como comprado e compartilhar sua mão pelo WhatsApp.
+- O Dealer refina a busca: diga o que você quer, o teto de preço e a loja.
+- Se não existe oferta ativa do produto que você buscou, o app avisa em vez de encher a tela com outras coisas.
+
+## De onde vêm as ofertas
+
+Fontes públicas e verificadas pela comunidade: [Pelando](https://www.pelando.com.br) (principal) e [Gatry](https://gatry.com) (reserva). O Mão de Ofertas não cria nem altera preços.
+
+## Perguntas frequentes
+
+- **Precisa de cadastro ou aplicativo?** Não. Funciona no navegador, sem login, e pode ser instalado no celular. Entrar com uma conta é opcional.
+- **É grátis?** Sim. Alguns links para lojas levam código de afiliado e podem render comissão ao projeto, sem mudar o preço para você. Ninguém paga para aparecer na frente.
+- **Posso confiar nos preços?** Preço e estoque mudam rápido e vêm das fontes e das lojas. Confira sempre o preço final na página da loja.
+- **Que lojas aparecem?** Lojas brasileiras como KaBuM!, Shopee, Amazon, Americanas, Telhanorte, Cobasi e Polishop, conforme as ofertas ativas do dia.
+
+## Páginas
+
+- [Home: as ofertas de hoje](https://maodeofertas.com.br/)
+- [Sobre e perguntas frequentes](https://maodeofertas.com.br/sobre)
+- [Privacidade](https://maodeofertas.com.br/privacidade)
+- [Termos de uso](https://maodeofertas.com.br/termos)
+
+## Aviso
+
+Preços e estoque mudam rápido. Confira sempre o preço final na loja antes de comprar. Alguns links podem render comissão ao projeto, sem custo extra para você.
+
+## Quem faz
+
+Projeto independente de Daniel Gobbi. Não tem vínculo com as lojas, com o Pelando nem com o Gatry.
+
+- Site: https://maodeofertas.com.br/
+- Contato: contato@maodeofertas.com.br
